@@ -8,190 +8,178 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
-    <div class="glow" aria-hidden="true"></div>
-    <div class="progress" aria-hidden="true"></div>
+    <div class="topo" aria-hidden="true"></div>
 
     <header class="nav">
-        <a href="#home" class="brand"><span class="logo">Y</span><span>Your Name<small>Photography</small></span></a>
         <nav class="links">
             <a href="#home" data-link="home">Home</a>
             <a href="#portfolio" data-link="portfolio">Portfolio</a>
             <a href="#contact" data-link="contact">Contact</a>
         </nav>
-        <a href="#contact" class="pill">Let's talk</a>
+        <a href="#home" class="brand">Seppe Blliard<small>Photography</small></a>
+        <a href="#contact" class="btn ghost">Book a shoot</a>
     </header>
 
     <main>
         <!-- HOME -->
         <section class="view" id="home">
-            <div class="hero">
-                <div class="streak" aria-hidden="true"></div>
-                <p class="tag">Automotive photography</p>
-                <h1><span class="line"><span>Old Car</span></span><span class="line red"><span>Premium.</span></span>
-                </h1>
-                <p class="lead">Capturing timeless machines, iconic designs and the beauty of automotive culture.</p>
-                <a href="#portfolio" class="pill">Explore my work</a>
+            <div class="wrap">
+                <div class="frame hero">
+                    <img class="bg" src="images/car3.jpg" alt="Black Porsche driving on a highway">
+                    <div class="shade"></div>
+                    <span class="mark" aria-hidden="true"><img src="./images/watermerk.png" alt=""></span>
+                    <h1><span><i>Photography</i></span><span><i>Design</i></span></h1>
+                    <div class="actions">
+                        <a href="#portfolio" class="btn ghost-dark">View portfolio</a>
+                        <a href="#contact" class="btn lime">Book a shoot</a>
+                    </div>
+                </div>
+                <p class="caption" data-reveal>Allround photographer based in Belgium. cars, modern design,
+                    events and the details in between.</p>
+            </div>
 
-                <div class="hero-stage">
-                    <a href="#portfolio" class="thumb t1"><img src="images/car1.jpg" alt="White sports car"
-                            loading="lazy"><span>Automotive</span></a>
-                    <a href="#portfolio" class="thumb t2"><img src="images/car3.jpg" alt="Black Porsche on the road"
-                            loading="lazy"><span>On the road</span></a>
-                    <a href="#portfolio" class="thumb t3"><img src="images/car2.jpg" alt="Orange supercar"
-                            loading="lazy"><span>Classic cars</span></a>
+            <div class="ticker" aria-hidden="true">
+                <div><span>Automotive ✱ Details ✱ Events ✱ Travel ✱ Automotive ✱ Details ✱ Events ✱ Travel ✱
+                    </span><span>Automotive ✱ Details ✱ Events ✱ Travel ✱ Automotive ✱ Details ✱ Events ✱ Travel ✱
+                    </span></div>
+            </div>
+
+            <div class="wrap block">
+                <h2 data-reveal>See the highlights<br>of my work.</h2>
+                <div class="mosaic" data-reveal>
+                    <a class="tile w2" href="#portfolio" data-src="images/car1.jpg"><img src="images/car1.jpg"
+                            alt="Timeless design" loading="lazy"><span>Timeless design</span></a>
+                    <a class="tile" href="#portfolio" data-src="images/car2.jpg"><img src="images/car2.jpg"
+                            alt="Built to perform" loading="lazy"><span>Built to perform</span></a>
+                    <a class="tile h2" href="#portfolio" data-src="images/engine.jpg"><img src="images/engine.jpg"
+                            alt="Under the hood" loading="lazy"><span>Under the hood</span></a>
+                    <a class="tile" href="#portfolio" data-src="images/crowd.jpg"><img src="images/crowd.jpg"
+                            alt="Live atmosphere" loading="lazy"><span>Live atmosphere</span></a>
+                    <a class="tile w2" href="#portfolio" data-src="images/car3.jpg"><img src="images/car3.jpg"
+                            alt="Road legends" loading="lazy"><span>Road legends</span></a>
+                    <a class="tile w4" href="#portfolio" data-src="images/mountain.jpg"><img src="images/mountain.jpg"
+                            alt="Beyond the road" loading="lazy"><span>Beyond the road</span></a>
                 </div>
             </div>
 
-            <div class="statement">
-                <h2 data-reveal>More than just a photograph. <em>It's about the feeling.</em></h2>
-                <div data-reveal>
-                    <p>Photography is about capturing more than what meets the eye: design, atmosphere and the details
-                        that make every subject unique.</p>
-                    <a href="#portfolio" class="arrow">See my work</a>
-                </div>
-            </div>
-
-            <div class="featured">
+            <div class="wrap block">
                 <div class="row-head">
-                    <h2 data-reveal>Featured <em>projects.</em></h2><a href="#portfolio" class="arrow">View all
-                        projects</a>
+                    <h2 data-reveal>Featured projects.</h2><a href="#portfolio" class="link">View all projects</a>
                 </div>
-                <div class="grid two">
-                    <article class="card" data-reveal data-cat="automotive">
-                        <div class="ph"><img src="images/car1.jpg" alt="Timeless design" loading="lazy"></div><span
-                            class="cat">Automotive</span>
-                        <h3>Timeless design</h3>
-                        <p>Classic automotive photography.</p>
-                    </article>
-                    <article class="card" data-reveal data-cat="automotive">
-                        <div class="ph"><img src="images/car2.jpg" alt="Built to perform" loading="lazy"></div><span
-                            class="cat">Automotive</span>
-                        <h3>Built to perform</h3>
-                        <p>Design meets engineering.</p>
-                    </article>
+                <div class="posters">
+                    <a href="#portfolio" class="poster" data-reveal><img src="images/car1.jpg" alt=""
+                            loading="lazy"><em>Automotive</em><b>Timeless<br>design</b></a>
+                    <a href="#portfolio" class="poster" data-reveal><img src="images/car2.jpg" alt=""
+                            loading="lazy"><em>Automotive</em><b>Built to<br>perform</b></a>
+                    <a href="#portfolio" class="poster" data-reveal><img src="images/car3.jpg" alt=""
+                            loading="lazy"><em>Automotive</em><b>Road<br>legends</b></a>
                 </div>
             </div>
 
             <div class="cta" data-reveal>
-                <h2>Let's create something <em>timeless.</em></h2>
-                <a href="#contact" class="pill">Get in touch</a>
+                <h2>Let's create something timeless.</h2>
+                <a href="#contact" class="btn dark">Get in touch</a>
             </div>
         </section>
 
         <!-- PORTFOLIO -->
         <section class="view" id="portfolio">
-            <div class="page-head">
-                <h1>My <em>portfolio.</em></h1>
-                <p>A collection of photographs, projects and visual stories.</p>
-            </div>
-            <div class="filters" role="group" aria-label="Filter projects">
-                <button class="chip active" data-filter="all">All work</button>
-                <button class="chip" data-filter="automotive">Automotive</button>
-                <button class="chip" data-filter="details">Details</button>
-                <button class="chip" data-filter="events">Events</button>
-                <button class="chip" data-filter="travel">Travel</button>
-                <span class="count"></span>
-            </div>
-            <div class="grid three" id="gallery">
-                <article class="card" data-cat="automotive">
-                    <div class="ph"><img src="images/car1.jpg" alt="" loading="lazy"></div><span
-                        class="cat">Automotive</span>
-                    <h3>Timeless design</h3>
-                    <p>Classic automotive photography.</p>
-                </article>
-                <article class="card" data-cat="automotive">
-                    <div class="ph"><img src="images/car2.jpg" alt="" loading="lazy"></div><span
-                        class="cat">Automotive</span>
-                    <h3>Built to perform</h3>
-                    <p>Automotive design and performance.</p>
-                </article>
-                <article class="card" data-cat="details">
-                    <div class="ph"><img src="images/engine.jpg" alt="" loading="lazy"></div><span
-                        class="cat">Details</span>
-                    <h3>Under the hood</h3>
-                    <p>Mechanical details and craftsmanship.</p>
-                </article>
-                <article class="card" data-cat="events">
-                    <div class="ph"><img src="images/crowd.jpg" alt="" loading="lazy"></div><span
-                        class="cat">Events</span>
-                    <h3>Live atmosphere</h3>
-                    <p>Capturing moments and atmosphere.</p>
-                </article>
-                <article class="card" data-cat="automotive">
-                    <div class="ph"><img src="images/car3.jpg" alt="" loading="lazy"></div><span
-                        class="cat">Automotive</span>
-                    <h3>Road legends</h3>
-                    <p>Automotive culture and visual storytelling.</p>
-                </article>
-                <article class="card" data-cat="travel">
-                    <div class="ph"><img src="images/mountain.jpg" alt="" loading="lazy"></div><span
-                        class="cat">Travel</span>
-                    <h3>Beyond the road</h3>
-                    <p>Exploring different perspectives.</p>
-                </article>
+            <div class="wrap">
+                <div class="page-head">
+                    <h1>My portfolio.</h1>
+                    <p>A collection of photographs, projects and visual stories.</p>
+                </div>
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button class="chip active" data-filter="all">All work</button>
+                    <button class="chip" data-filter="automotive">Automotive</button>
+                    <button class="chip" data-filter="details">Details</button>
+                    <button class="chip" data-filter="events">Events</button>
+                    <button class="chip" data-filter="travel">Travel</button>
+                    <span class="count"></span>
+                </div>
+                <div class="mosaic" id="gallery">
+                    <a class="tile w2" href="#" data-cat="automotive"><img src="images/car1.jpg" alt=""
+                            loading="lazy"><span>Timeless design</span></a>
+                    <a class="tile" href="#" data-cat="automotive"><img src="images/car2.jpg" alt=""
+                            loading="lazy"><span>Built to perform</span></a>
+                    <a class="tile h2" href="#" data-cat="details"><img src="images/engine.jpg" alt=""
+                            loading="lazy"><span>Under the hood</span></a>
+                    <a class="tile" href="#" data-cat="events"><img src="images/crowd.jpg" alt=""
+                            loading="lazy"><span>Live atmosphere</span></a>
+                    <a class="tile w2" href="#" data-cat="automotive"><img src="images/car3.jpg" alt=""
+                            loading="lazy"><span>Road legends</span></a>
+                    <a class="tile w4" href="#" data-cat="travel"><img src="images/mountain.jpg" alt=""
+                            loading="lazy"><span>Beyond the road</span></a>
+                </div>
             </div>
         </section>
 
         <!-- CONTACT -->
         <section class="view" id="contact">
-            <div class="page-head">
-                <h1>Let's talk <em>about it.</em></h1>
-                <p>Have an idea, project or collaboration in mind? I'd love to hear from you.</p>
-            </div>
-            <div class="contact">
-                <div>
-                    <h2>Let's create something memorable.</h2>
-                    <p class="muted">Whether it's an automotive photoshoot, an event or a creative project, feel free to
-                        get in touch.</p>
-                    <dl class="info">
-                        <div>
-                            <dt>Email</dt>
-                            <dd><a href="mailto:youremail@example.com">youremail@example.com</a></dd>
-                        </div>
-                        <div>
-                            <dt>Location</dt>
-                            <dd>Belgium</dd>
-                        </div>
-                        <div>
-                            <dt>Social</dt>
-                            <dd><a href="#" target="_blank" rel="noopener">Instagram</a></dd>
-                        </div>
-                    </dl>
+            <div class="wrap">
+                <div class="page-head">
+                    <h1>Let's talk about it.</h1>
+                    <p>Have an idea, project or collaboration in mind? I'd love to hear from you.</p>
                 </div>
-                <form id="form" novalidate>
-                    <label>Your name<input name="name" type="text" placeholder="Name" required></label>
-                    <label>Email address<input name="email" type="email" placeholder="Email" required></label>
-                    <label>What is it about?
-                        <select name="subject" required>
-                            <option value="">Select a subject</option>
-                            <option>Car photoshoot</option>
-                            <option>Event photography</option>
-                            <option>Collaboration</option>
-                            <option>Something else</option>
-                        </select>
-                    </label>
-                    <label>Your message<textarea name="message" rows="4" placeholder="Tell me about your project"
-                            required></textarea></label>
-                    <button class="pill" type="submit">Send message</button>
-                    <p class="status" role="status"></p>
-                </form>
+                <div class="contact">
+                    <div>
+                        <h2>Let's create something memorable.</h2>
+                        <p class="muted">Whether it's an automotive photoshoot, an event or a creative project, feel
+                            free to get in touch.</p>
+                        <dl class="info">
+                            <div>
+                                <dt>Email</dt>
+                                <dd><a href="mailto:youremail@example.com">youremail@example.com</a></dd>
+                            </div>
+                            <div>
+                                <dt>Location</dt>
+                                <dd>Belgium</dd>
+                            </div>
+                            <div>
+                                <dt>Social</dt>
+                                <dd><a href="#" target="_blank" rel="noopener">Instagram</a></dd>
+                            </div>
+                        </dl>
+                    </div>
+                    <form id="form" novalidate>
+                        <label>Your name<input name="name" type="text" placeholder="Name" required></label>
+                        <label>Email address<input name="email" type="email" placeholder="Email" required></label>
+                        <label>What is it about?
+                            <select name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option>Car photoshoot</option>
+                                <option>Event photography</option>
+                                <option>Collaboration</option>
+                                <option>Something else</option>
+                            </select>
+                        </label>
+                        <label>Your message<textarea name="message" rows="4" placeholder="Tell me about your project"
+                                required></textarea></label>
+                        <button class="btn lime" type="submit">Send message</button>
+                        <p class="status" role="status"></p>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <a href="#home" class="brand"><span class="logo">Y</span><span>Your Name<small>Photography</small></span></a>
+        <a href="#home" class="brand">Your Name<small>Photography</small></a>
         <p>© <span id="year"></span> Your Name Photography. All rights reserved.</p>
-        <a href="#home" class="arrow" id="top">Back to top</a>
+        <a href="#home" class="link">Back to top</a>
     </footer>
 
-    <div class="lightbox" hidden><button aria-label="Close">×</button><img alt="">
+    <div class="lightbox" hidden>
+        <button class="x" aria-label="Close">×</button>
+        <button class="nav-btn prev" aria-label="Previous">‹</button>
+        <img alt="">
+        <button class="nav-btn next" aria-label="Next">›</button>
         <p></p>
     </div>
     <script src="index.js"></script>

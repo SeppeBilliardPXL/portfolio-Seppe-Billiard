@@ -1,9 +1,8 @@
 const views = document.querySelectorAll('.view');
 const links = document.querySelectorAll('[data-link]');
-const glow = document.querySelector('.glow');
-const bar = document.querySelector('.progress');
+const topo = document.querySelector('.topo');
 
-/* ---------- Simple hash router: #home, #portfolio, #contact ---------- */
+/* ---------- Hash router: #home, #portfolio, #contact ---------- */
 function show() {
     const id = location.hash.slice(1) || 'home';
     const target = document.getElementById(id) ? id : 'home';
@@ -11,7 +10,7 @@ function show() {
     links.forEach(l => l.classList.toggle('active', l.dataset.link === target));
     window.scrollTo({ top: 0, behavior: 'instant' });
     observeReveals();
-    if (target === 'portfolio') animateCards(document.querySelectorAll('#gallery .card:not(.hide)'));
+    if (target === 'portfolio') animateTiles();
 }
 window.addEventListener('hashchange', show);
 
@@ -20,45 +19,38 @@ const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
-}, { threshold: 0.15 });
+}, { threshold: 0.12 });
 
 function observeReveals() {
     document.querySelectorAll('.view.active [data-reveal]:not(.in)').forEach(el => io.observe(el));
 }
 
-/* ---------- Cursor glow + scroll progress ---------- */
-window.addEventListener('pointermove', e => {
-    glow.style.setProperty('--x', e.clientX + 'px');
-    glow.style.setProperty('--y', e.clientY + 'px');
-});
-window.addEventListener('scroll', () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-}, { passive: true });
+/* ---------- Topographic background parallax ---------- */
+window.addEventListener('scroll', () => topo.style.setProperty('--s', scrollY), { passive: true });
 
 /* ---------- Portfolio filter ---------- */
+const gallery = document.getElementById('gallery');
+const tiles = [...gallery.querySelectorAll('.tile')];
 const chips = document.querySelectorAll('.chip');
-const cards = document.querySelectorAll('#gallery .card');
 const count = document.querySelector('.count');
 
-function animateCards(list) {
-    list.forEach((c, i) => {
-        c.classList.remove('pop');
-        void c.offsetWidth; // restart animation
-        c.style.animationDelay = i * 80 + 'ms';
-        c.classList.add('pop');
+function visibleTiles() { return tiles.filter(t => !t.classList.contains('hide')); }
+
+function animateTiles() {
+    visibleTiles().forEach((t, i) => {
+        t.classList.remove('pop');
+        void t.offsetWidth; // restart animation
+        t.style.animationDelay = i * 80 + 'ms';
+        t.classList.add('pop');
     });
 }
 
 function applyFilter(cat) {
-    let n = 0;
-    cards.forEach(c => {
-        const match = cat === 'all' || c.dataset.cat === cat;
-        c.classList.toggle('hide', !match);
-        if (match) n++;
-    });
+    tiles.forEach(t => t.classList.toggle('hide', cat !== 'all' && t.dataset.cat !== cat));
+    gallery.classList.toggle('flat', cat !== 'all'); // uniform grid when filtered
+    const n = visibleTiles().length;
     count.textContent = n + (n === 1 ? ' project' : ' projects');
-    animateCards(document.querySelectorAll('#gallery .card:not(.hide)'));
+    animateTiles();
 }
 
 chips.forEach(chip => chip.addEventListener('click', () => {
@@ -67,20 +59,35 @@ chips.forEach(chip => chip.addEventListener('click', () => {
     applyFilter(chip.dataset.filter);
 }));
 
-/* ---------- Lightbox ---------- */
+/* ---------- Lightbox with previous / next ---------- */
 const lb = document.querySelector('.lightbox');
 const lbImg = lb.querySelector('img');
 const lbText = lb.querySelector('p');
+let current = 0;
 
-document.querySelectorAll('.card').forEach(card => card.addEventListener('click', () => {
-    const img = card.querySelector('img');
-    lbImg.src = img.src;
-    lbImg.alt = card.querySelector('h3').textContent;
-    lbText.textContent = card.querySelector('h3').textContent;
+function openAt(i) {
+    const list = visibleTiles();
+    current = (i + list.length) % list.length;
+    const t = list[current];
+    lbImg.src = t.querySelector('img').src;
+    lbText.textContent = t.querySelector('span').textContent;
+    lbImg.alt = lbText.textContent;
     lb.hidden = false;
+}
+
+tiles.forEach(t => t.addEventListener('click', e => {
+    e.preventDefault();
+    openAt(visibleTiles().indexOf(t));
 }));
-lb.addEventListener('click', e => { if (e.target !== lbImg) lb.hidden = true; });
-window.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); openAt(current - 1); });
+lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); openAt(current + 1); });
+lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('x')) lb.hidden = true; });
+window.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') lb.hidden = true;
+    if (e.key === 'ArrowLeft') openAt(current - 1);
+    if (e.key === 'ArrowRight') openAt(current + 1);
+});
 
 /* ---------- Contact form ---------- */
 const form = document.getElementById('form');
@@ -94,20 +101,11 @@ form.addEventListener('submit', e => {
         const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
         if (bad) { ok = false; void f.offsetWidth; f.classList.add('invalid'); }
     });
-    if (!ok) { status.textContent = 'Please fill in all fields with valid details.'; return; }
+    if (!ok) { status.style.color = '#ff8a80'; status.textContent = 'Please fill in all fields with valid details.'; return; }
     // TODO: connect to a service like Formspree or EmailJS to actually send the message.
-    status.style.color = '#7ee08a';
+    status.style.color = '#d6ff3b';
     status.textContent = 'Thanks! Your message has been sent.';
     form.reset();
-});
-
-/* ---------- Magnetic buttons ---------- */
-document.querySelectorAll('.pill').forEach(btn => {
-    btn.addEventListener('pointermove', e => {
-        const r = btn.getBoundingClientRect();
-        btn.style.translate = `${(e.clientX - r.left - r.width / 2) * .15}px ${(e.clientY - r.top - r.height / 2) * .25}px`;
-    });
-    btn.addEventListener('pointerleave', () => (btn.style.translate = ''));
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
