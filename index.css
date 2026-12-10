@@ -1093,18 +1093,24 @@ form .btn {
     }
 }
 
-#gallery .tile,
-#home .mosaic .tile {
-    position: relative !important;
-    overflow: hidden;
-}
+/* Alleen op smalle schermen (gsm) */
+@media (max-width:699px) {
 
-#gallery .tile img,
-#home .mosaic .tile img {
-    position: absolute !important;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    /* het vak heeft dezelfde vorm als de foto, dus niets valt weg */
+    #gallery .tile,
+    #home .mosaic .tile {
+        position: relative !important;
+        overflow: hidden;
+        width: calc(50% - 5px);
+        aspect-ratio: 3/2;
+        min-height: 60px;
+    }
+
+    #gallery .tile img,
+    #home .mosaic .tile img {
+        position: static !important;
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
 }
