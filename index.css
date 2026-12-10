@@ -459,7 +459,7 @@ main {
     margin-top: clamp(40px, 6vw, 70px);
     background: var(--lime);
     color: var(--ink);
-    transform: rotate(-1.2deg) scale(1.03);
+    transform: rotate(-1.5deg) scale(1.02);
     border-block: 2px solid var(--ink)
 }
 
@@ -470,7 +470,8 @@ main {
 }
 
 .ticker span {
-    padding: 10px 0;
+    padding: 0px 0;
+    padding-top: .95em;
     font: 900 1.1rem var(--display);
     font-stretch: 80%;
     text-transform: uppercase;
@@ -503,6 +504,39 @@ h2 {
     grid-auto-flow: dense;
     gap: 10px;
     margin-top: 30px
+}
+
+/* Portfolio: foto's behouden hun eigen verhouding */
+#gallery {
+    display: block;
+    /* ← geen grid meer */
+    columns: 3;
+    /* ← aantal kolommen */
+    column-gap: 10px;
+}
+
+#gallery .tile {
+    display: block;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    /* ← een foto wordt nooit doormidden gesneden */
+
+
+    #gallery .tile.hide {
+        display: none
+    }
+
+    /* ← NIEUW */
+    #gallery .tile img {
+        ...
+    }
+}
+
+#gallery .tile img {
+    width: 100%;
+    height: auto;
+    /* ← kader volgt de foto, geen bijsnijden */
+    object-fit: initial;
 }
 
 .tile {
@@ -570,7 +604,7 @@ h2 {
 }
 
 .tile.hide {
-    display: none
+    display: none!important
 }
 
 .tile.pop {
@@ -868,13 +902,17 @@ form .btn {
     position: fixed;
     inset: 0;
     z-index: 100;
-    display: grid;
-    place-items: center;
-    align-content: center;
+    display: flex;
+    /* ← flex in plaats van grid */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 12px;
-    background: rgba(159, 172, 176, 0.94);
+    padding: 60px 70px 30px;
+    /* ruimte voor de knoppen en het label */
+    background: rgb(0, 0, 0);
     backdrop-filter: blur(8px);
-    animation: fade .3s both
+    animation: fade .3s both;
 }
 
 .lightbox[hidden] {
@@ -882,13 +920,20 @@ form .btn {
 }
 
 .lightbox img {
-    width: min(86vw, 1100px);
+    flex: 0 0 auto;
+    width: auto;
     height: auto;
-    max-height: 76vh;
+    max-width: 100%;
+    /* ← past binnen het scherm */
+    max-height: calc(100vh - 140px);
+    /* ← laat ruimte voor label en randen */
     object-fit: contain;
+    /* ← nooit vervormen of bijsnijden */
     border-radius: 10px;
-    border: 1px solid var(--lime)
+    border: 1px solid var(--lime);
+    /* laat je eigen kleur staan */
 }
+
 
 .lightbox p {
     color: var(--lime);
@@ -996,6 +1041,10 @@ form .btn {
     .footer {
         flex-direction: column;
         text-align: center
+    }
+
+    #gallery {
+        columns: 2
     }
 }
 

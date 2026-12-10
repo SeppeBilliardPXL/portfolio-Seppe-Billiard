@@ -49,15 +49,25 @@ function applyFilter(cat) {
     tiles.forEach(t => t.classList.toggle('hide', cat !== 'all' && t.dataset.cat !== cat));
     gallery.classList.toggle('flat', cat !== 'all'); // uniform grid when filtered
     const n = visibleTiles().length;
-    count.textContent = n + (n === 1 ? ' project' : ' projects');
+    count.textContent = n + (n === 1 ? ' project' : ' project');
     animateTiles();
 }
 
-chips.forEach(chip => chip.addEventListener('click', () => {
-    chips.forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    applyFilter(chip.dataset.filter);
-}));
+function setFilter(cat) {
+    chips.forEach(c => c.classList.toggle('active', c.dataset.filter === cat));
+    applyFilter(cat);
+}
+document.querySelectorAll('.poster[data-cat]').forEach(poster => {
+    poster.addEventListener('click', () => setFilter(poster.dataset.cat));
+});
+
+// De filterknoppen
+chips.forEach(chip => chip.addEventListener('click', () => setFilter(chip.dataset.filter)));
+
+// Alles buiten de knoppen met een data-filter (zoals de uitgelichte kaarten)
+document.querySelectorAll('[data-filter]:not(.chip)').forEach(link => {
+    link.addEventListener('click', () => setFilter(link.dataset.filter));
+});
 
 /* ---------- Lightbox with previous / next ---------- */
 const lb = document.querySelector('.lightbox');
