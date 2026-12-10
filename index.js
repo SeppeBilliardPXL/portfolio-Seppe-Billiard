@@ -124,7 +124,7 @@ function justify(box) {
     };
 
     // probeer meerdere rijhoogtes, kies de indeling met de gelijkste rijen
-    const lo = W < 700 ? 100 : 160, hi = W < 700 ? 220 : 380;
+    const lo = W < 700 ? 60 : 160, hi = W < 700 ? 130 : 380;
     let best = null, bestSpread = Infinity;
     for (let t = lo; t <= hi; t += 10) {
         const rows = build(t);
