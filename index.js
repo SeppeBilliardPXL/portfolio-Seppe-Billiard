@@ -99,6 +99,7 @@ window.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') openAt(current + 1);
 });
 
+
 /* ---------- Gejusteerd raster: homepage en galerij ---------- */
 const boxes = [document.querySelector('#home .mosaic'), document.getElementById('gallery')];
 
@@ -164,6 +165,18 @@ boxes.forEach(box => box && box.querySelectorAll('img').forEach(img => {
 window.addEventListener('resize', relayoutAll);
 window.addEventListener('load', relayoutAll);
 window.addEventListener('hashchange', () => requestAnimationFrame(relayoutAll));
+// Herbereken zodra de breedte van een raster verandert (ook op gsm)
+const lastW = new WeakMap();
+const ro = new ResizeObserver(entries => {
+    entries.forEach(e => {
+        const w = Math.round(e.contentRect.width);
+        if (lastW.get(e.target) !== w) { lastW.set(e.target, w); relayoutAll(); }
+    });
+});
+boxes.forEach(b => b && ro.observe(b));
+
+if (document.fonts) document.fonts.ready.then(relayoutAll);
+window.addEventListener('orientationchange', () => setTimeout(relayoutAll, 300));
 
 
 /* ---------- Contact form ---------- */
