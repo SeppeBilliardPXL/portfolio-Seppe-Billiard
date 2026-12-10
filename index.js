@@ -147,7 +147,10 @@ function justify(box) {
     });
 }
 
-function relayoutAll() { boxes.forEach(b => b && justify(b)); }
+function relayoutAll() {
+    try { boxes.forEach(b => b && justify(b)); }
+    catch (e) { console.error('Indeling mislukt:', e); }
+}
 
 boxes.forEach(box => box && box.querySelectorAll('img').forEach(img => {
     img.loading = 'eager';
@@ -162,18 +165,7 @@ window.addEventListener('resize', relayoutAll);
 window.addEventListener('load', relayoutAll);
 window.addEventListener('hashchange', () => requestAnimationFrame(relayoutAll));
 
-const relayout = () => justify(mosaic);
-mosaic.querySelectorAll('img').forEach(img => {
-    img.loading = 'eager';
-    const set = () => {
-        if (img.naturalWidth) img.closest('.tile').dataset.ar = img.naturalWidth / img.naturalHeight;
-        relayout();
-    };
-    img.complete ? set() : img.addEventListener('load', set);
-});
-window.addEventListener('resize', relayout);
-window.addEventListener('load', relayout);
-window.addEventListener('hashchange', () => requestAnimationFrame(relayout));
+
 /* ---------- Contact form ---------- */
 const form = document.getElementById('form');
 const status = form.querySelector('.status');
