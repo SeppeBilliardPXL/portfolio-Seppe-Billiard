@@ -496,6 +496,36 @@ h2 {
     margin-bottom: 28px
 }
 
+/* Gejusteerde rijen: homepage en galerij */
+#home .mosaic,
+#gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    columns: auto;
+}
+
+#home .mosaic .tile,
+#gallery .tile {
+    flex: none;
+    /* breedte en hoogte komen uit index.js */
+    margin: 0;
+    aspect-ratio: auto;
+    break-inside: auto;
+}
+
+#home .mosaic .tile img,
+#gallery .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* het vak heeft precies de vorm van de foto */
+}
+
+#gallery .tile.hide {
+    display: none !important
+}
+
 /* Mosaic: photo placement */
 .mosaic {
     display: grid;
@@ -507,30 +537,12 @@ h2 {
 }
 
 /* Portfolio: foto's behouden hun eigen verhouding */
-#gallery {
-    display: block;
-    /* ← geen grid meer */
-    columns: 3;
-    /* ← aantal kolommen */
-    column-gap: 10px;
-}
-
-#gallery .tile {
-    display: block;
-    margin-bottom: 10px;
-    break-inside: avoid;
-    /* ← een foto wordt nooit doormidden gesneden */
 
 
-    #gallery .tile.hide {
-        display: none
-    }
 
-    /* ← NIEUW */
-    #gallery .tile img {
-        ...
-    }
-}
+
+
+
 
 #gallery .tile img {
     width: 100%;
@@ -604,7 +616,7 @@ h2 {
 }
 
 .tile.hide {
-    display: none!important
+    display: none !important
 }
 
 .tile.pop {
@@ -1046,6 +1058,7 @@ form .btn {
     #gallery {
         columns: 2
     }
+
 }
 
 @media(prefers-reduced-motion:reduce) {

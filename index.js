@@ -99,6 +99,81 @@ window.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') openAt(current + 1);
 });
 
+/* ---------- Gejusteerd raster: homepage en galerij ---------- */
+const boxes = [document.querySelector('#home .mosaic'), document.getElementById('gallery')];
+
+function justify(box) {
+    const W = box.clientWidth;
+    if (!W) return;                       // pagina niet zichtbaar
+    const gap = 10;
+    const tiles = [...box.querySelectorAll('.tile:not(.hide)')];
+    if (!tiles.length) return;
+    const ars = tiles.map(t => parseFloat(t.dataset.ar) || 1.5);
+
+    const build = target => {
+        const rows = [];
+        let row = [], sum = 0;
+        ars.forEach((a, i) => {
+            row.push(i); sum += a;
+            if (sum * target + gap * (row.length - 1) >= W) { rows.push({ row, sum }); row = []; sum = 0; }
+        });
+        if (row.length) rows.push({ row, sum });
+        rows.forEach(r => r.h = (W - gap * (r.row.length - 1)) / r.sum);
+        return rows;
+    };
+
+    // probeer meerdere rijhoogtes, kies de indeling met de gelijkste rijen
+    const lo = W < 700 ? 100 : 160, hi = W < 700 ? 220 : 380;
+    let best = null, bestSpread = Infinity;
+    for (let t = lo; t <= hi; t += 10) {
+        const rows = build(t);
+        const hs = rows.map(r => r.h);
+        const spread = Math.max(...hs) - Math.min(...hs);
+        if (spread < bestSpread) { bestSpread = spread; best = rows; }
+    }
+
+    const last = best[best.length - 1];
+    best.forEach(r => {
+        const n = r.row.length;
+        const short = r === last && r.h > hi * 1.25;   // te weinig foto's voor een volle rij
+        r.row.forEach(i => {
+            const t = tiles[i];
+            t.style.height = 'auto';
+            t.style.aspectRatio = ars[i];
+            t.style.width = short
+                ? Math.round(ars[i] * hi * 1.25) + 'px'
+                : `calc((100% - ${(n - 1) * gap + 0.05}px) * ${ars[i] / r.sum})`;
+        });
+    });
+}
+
+function relayoutAll() { boxes.forEach(b => b && justify(b)); }
+
+boxes.forEach(box => box && box.querySelectorAll('img').forEach(img => {
+    img.loading = 'eager';
+    const set = () => {
+        if (img.naturalWidth) img.closest('.tile').dataset.ar = img.naturalWidth / img.naturalHeight;
+        relayoutAll();
+    };
+    img.complete ? set() : img.addEventListener('load', set);
+}));
+
+window.addEventListener('resize', relayoutAll);
+window.addEventListener('load', relayoutAll);
+window.addEventListener('hashchange', () => requestAnimationFrame(relayoutAll));
+
+const relayout = () => justify(mosaic);
+mosaic.querySelectorAll('img').forEach(img => {
+    img.loading = 'eager';
+    const set = () => {
+        if (img.naturalWidth) img.closest('.tile').dataset.ar = img.naturalWidth / img.naturalHeight;
+        relayout();
+    };
+    img.complete ? set() : img.addEventListener('load', set);
+});
+window.addEventListener('resize', relayout);
+window.addEventListener('load', relayout);
+window.addEventListener('hashchange', () => requestAnimationFrame(relayout));
 /* ---------- Contact form ---------- */
 const form = document.getElementById('form');
 const status = form.querySelector('.status');
