@@ -103,101 +103,140 @@ window.addEventListener('keydown', e => {
 /* ---------- Gejusteerd raster: homepage en galerij ---------- */
 const boxes = [document.querySelector('#home .mosaic'), document.getElementById('gallery')];
 
-function justify(box) {
-    const W = box.clientWidth;
-    if (!W) return;                       // pagina niet zichtbaar
-    const gap = 10;
-    const tiles = [...box.querySelectorAll('.tile:not(.hide)')];
-    if (!tiles.length) return;
-    const ars = tiles.map(t => parseFloat(t.dataset.ar) || 1.5);
 
-    const build = target => {
-        const rows = [];
-        let row = [], sum = 0;
-        ars.forEach((a, i) => {
-            row.push(i); sum += a;
-            if (sum * target + gap * (row.length - 1) >= W) { rows.push({ row, sum }); row = []; sum = 0; }
-        });
-        if (row.length) rows.push({ row, sum });
-        rows.forEach(r => r.h = (W - gap * (r.row.length - 1)) / r.sum);
-        return rows;
-    };
-
-    // probeer meerdere rijhoogtes, kies de indeling met de gelijkste rijen
-    const lo = W < 700 ? 60 : 160, hi = W < 700 ? 130 : 380;
-    let best = null, bestSpread = Infinity;
-    for (let t = lo; t <= hi; t += 10) {
-        const rows = build(t);
-        const hs = rows.map(r => r.h);
-        const spread = Math.max(...hs) - Math.min(...hs);
-        if (spread < bestSpread) { bestSpread = spread; best = rows; }
-    }
-
-    const last = best[best.length - 1];
-    best.forEach(r => {
-        const n = r.row.length;
-        const short = r === last && r.h > hi * 1.25;   // te weinig foto's voor een volle rij
-        r.row.forEach(i => {
-            const t = tiles[i];
-            t.style.height = 'auto';
-            t.style.aspectRatio = ars[i];
-            t.style.width = short
-                ? Math.round(ars[i] * hi * 1.25) + 'px'
-                : `calc((100% - ${(n - 1) * gap + 0.05}px) * ${ars[i] / r.sum})`;
-        });
-    });
+// probeer meerdere rijhoogtes, kies de indeling met de gelijkste rijen
+const lo = W < 700 ? 60 : 160, hi = W < 700 ? 130 : 380;
+let best = null, bestSpread = Infinity;
+for (let t = lo; t <= hi; t += 10) {
+    const rows = build(t);
+    const hs = rows.map(r => r.h);
+    const spread = Math.max(...hs) - Math.min(...hs);
+    if (spread < bestSpread) { bestSpread = spread; best = rows; }
 }
 
-function relayoutAll() {
-    try { boxes.forEach(b => b && justify(b)); }
-    catch (e) { console.error('Indeling mislukt:', e); }
-}
+const last = best[best.length - 1];
+best.forEach(r => {
+    const n = r.row.length;
+    const short = r === last && r.h > hi * 1.25;   // te weinig foto's voor een volle rij
+    r.row.forEach(i => {
+        const t = tiles[i];
+        t.style.height = 'auto';
+        t.style.aspectRatio = ars[i];
+        t.style.width = short
+            ? Math.round(ars[i] * hi * 1.25) + 'px'
+            : `calc((100% - ${(n - 1) * gap + 0.05}px) * ${ars[i] / r.sum})`;
+        function justify(box) {
+            const W = Math.floor(box.clientWidth);
+            if (!W) return;                                   // pagina niet zichtbaar
+            const gap = 10;
+            const tiles = [...box.querySelectorAll('.tile:not(.hide)')];
+            if (!tiles.length) return;
+            const ars = tiles.map(t => parseFloat(t.dataset.ar) || 1.5);
+            const small = W < 700;
+            const lo = small ? 70 : 160, hi = small ? 150 : 380;   // rijhoogte-bereik
 
-boxes.forEach(box => box && box.querySelectorAll('img').forEach(img => {
-    img.loading = 'eager';
-    const set = () => {
-        if (img.naturalWidth) img.closest('.tile').dataset.ar = img.naturalWidth / img.naturalHeight;
-        relayoutAll();
-    };
-    img.complete ? set() : img.addEventListener('load', set);
-}));
+            const build = target => {
+                const rows = [];
+                let row = [], sum = 0;
+                ars.forEach((a, i) => {
+                    row.push(i); sum += a;
+                    if (sum * target + gap * (row.length - 1) >= W) {
+                        rows.push({ row, sum, full: true }); row = []; sum = 0;
+                    }
+                });
+                if (row.length) rows.push({ row, sum, full: false });
+                rows.forEach(r => r.h = (W - gap * (r.row.length - 1)) / r.sum);
+                return rows;
+            };
 
-window.addEventListener('resize', relayoutAll);
-window.addEventListener('load', relayoutAll);
-window.addEventListener('hashchange', () => requestAnimationFrame(relayoutAll));
-// Herbereken zodra de breedte van een raster verandert (ook op gsm)
-const lastW = new WeakMap();
-const ro = new ResizeObserver(entries => {
-    entries.forEach(e => {
-        const w = Math.round(e.contentRect.width);
-        if (lastW.get(e.target) !== w) { lastW.set(e.target, w); relayoutAll(); }
-    });
-});
-boxes.forEach(b => b && ro.observe(b));
+            // kies de indeling waarvan de volle rijen het meest op elkaar lijken
+            let best = null, bestSpread = Infinity;
+            for (let t = lo; t <= hi; t += 5) {
+                const rows = build(t);
+                const hs = rows.filter(r => r.full).map(r => r.h);
+                const spread = hs.length ? Math.max(...hs) - Math.min(...hs) : 0;
+                if (spread < bestSpread) { bestSpread = spread; best = rows; }
+            }
 
-if (document.fonts) document.fonts.ready.then(relayoutAll);
-window.addEventListener('orientationchange', () => setTimeout(relayoutAll, 300));
+            const fullH = best.filter(r => r.full).map(r => r.h);
+            const refH = fullH.length ? fullH.reduce((a, b) => a + b) / fullH.length : hi;
+
+            best.forEach(r => {
+                const n = r.row.length;
+                if (r.full) {
+                    // volle rij: loopt van rand tot rand, de laatste foto krijgt de afrondingsrest
+                    const h = Math.round(r.h);
+                    let used = 0;
+                    r.row.forEach((i, k) => {
+                        const w = k === n - 1 ? W - gap * (n - 1) - used : Math.floor(ars[i] * r.h);
+                        used += w;
+                        setSize(tiles[i], w, h);
+                    });
+                } else {
+                    // onvolledige laatste rij: niet groter dan de andere rijen, links uitgelijnd
+                    const h = Math.round(Math.min(r.h, refH));
+                    r.row.forEach(i => setSize(tiles[i], Math.floor(ars[i] * h), h));
+                }
+            });
+        }
+
+        function setSize(tile, w, h) {
+            tile.style.flex = 'none';
+            tile.style.aspectRatio = 'auto';
+            tile.style.width = w + 'px';
+            tile.style.height = h + 'px';
+        }
+
+        function relayoutAll() {
+            try { boxes.forEach(b => b && justify(b)); }
+            catch (e) { console.error('Indeling mislukt:', e); }
+        }
+
+        boxes.forEach(box => box && box.querySelectorAll('img').forEach(img => {
+            img.loading = 'eager';
+            const set = () => {
+                if (img.naturalWidth) img.closest('.tile').dataset.ar = img.naturalWidth / img.naturalHeight;
+                relayoutAll();
+            };
+            img.complete ? set() : img.addEventListener('load', set);
+        }));
+
+        window.addEventListener('resize', relayoutAll);
+        window.addEventListener('load', relayoutAll);
+        window.addEventListener('hashchange', () => requestAnimationFrame(relayoutAll));
+        // Herbereken zodra de breedte van een raster verandert (ook op gsm)
+        const lastW = new WeakMap();
+        const ro = new ResizeObserver(entries => {
+            entries.forEach(e => {
+                const w = Math.round(e.contentRect.width);
+                if (lastW.get(e.target) !== w) { lastW.set(e.target, w); relayoutAll(); }
+            });
+        });
+        boxes.forEach(b => b && ro.observe(b));
+
+        if (document.fonts) document.fonts.ready.then(relayoutAll);
+        window.addEventListener('orientationchange', () => setTimeout(relayoutAll, 300));
 
 
-/* ---------- Contact form ---------- */
-const form = document.getElementById('form');
-const status = form.querySelector('.status');
+        /* ---------- Contact form ---------- */
+        const form = document.getElementById('form');
+        const status = form.querySelector('.status');
 
-form.addEventListener('submit', e => {
-    e.preventDefault();
-    let ok = true;
-    form.querySelectorAll('input,select,textarea').forEach(f => {
-        f.classList.remove('invalid');
-        const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
-        if (bad) { ok = false; void f.offsetWidth; f.classList.add('invalid'); }
-    });
-    if (!ok) { status.style.color = '#ff8a80'; status.textContent = 'Please fill in all fields with valid details.'; return; }
-    // TODO: connect to a service like Formspree or EmailJS to actually send the message.
-    status.style.color = '#d6ff3b';
-    status.textContent = 'Thanks! Your message has been sent.';
-    form.reset();
-});
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            let ok = true;
+            form.querySelectorAll('input,select,textarea').forEach(f => {
+                f.classList.remove('invalid');
+                const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+                if (bad) { ok = false; void f.offsetWidth; f.classList.add('invalid'); }
+            });
+            if (!ok) { status.style.color = '#ff8a80'; status.textContent = 'Please fill in all fields with valid details.'; return; }
+            // TODO: connect to a service like Formspree or EmailJS to actually send the message.
+            status.style.color = '#d6ff3b';
+            status.textContent = 'Thanks! Your message has been sent.';
+            form.reset();
+        });
 
-document.getElementById('year').textContent = new Date().getFullYear();
-applyFilter('all');
-show();
+        document.getElementById('year').textContent = new Date().getFullYear();
+        applyFilter('all');
+        show();

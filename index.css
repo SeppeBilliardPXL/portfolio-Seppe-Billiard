@@ -1092,3 +1092,19 @@ form .btn {
         transform: none
     }
 }
+
+#gallery .tile,
+#home .mosaic .tile {
+    position: relative !important;
+    overflow: hidden;
+}
+
+#gallery .tile img,
+#home .mosaic .tile img {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    /* het vak heeft dezelfde vorm als de foto, dus niets valt weg */
+}
