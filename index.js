@@ -229,8 +229,8 @@ form.addEventListener('submit', e => {
     });
     if (!ok) { status.style.color = '#ff8a80'; status.textContent = 'Please fill in all fields with valid details.'; return; }
     // TODO: connect to a service like Formspree or EmailJS to actually send the message.
-    status.style.color = '#d6ff3b';
-    status.textContent = 'Thanks! Your message has been sent.';
+    status.style.color = '#ff3b3b';
+    status.textContent = 'Bedankt uw bericht is verzonden.';
     form.reset();
 });
 

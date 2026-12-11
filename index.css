@@ -496,51 +496,52 @@ h2 {
     margin-bottom: 28px
 }
 
-/* Gejusteerde rijen: homepage en galerij */
-#home .mosaic,
-#gallery {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    columns: auto;
+
+/* ===== MOZAÏEK: computer ===== */
+#gallery,
+#home .mosaic {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    columns: auto !important;
 }
 
-#home .mosaic .tile,
-#gallery .tile {
-    flex: none;
-    /* breedte en hoogte komen uit index.js */
-    margin: 0;
-    aspect-ratio: auto;
-    break-inside: auto;
+#gallery .tile,
+#home .mosaic .tile {
+    display: block !important;
+    flex: none !important;
+    margin: 0 !important;
+    break-inside: auto !important;
 }
 
-#home .mosaic .tile img,
-#gallery .tile img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* het vak heeft precies de vorm van de foto */
+#gallery .tile img,
+#home .mosaic .tile img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
 }
 
 #gallery .tile.hide {
     display: none !important
 }
 
-/* Mosaic: photo placement */
-.mosaic {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: clamp(130px, 17vw, 250px);
-    grid-auto-flow: dense;
-    gap: 10px;
-    margin-top: 30px
+/* ===== MOZAÏEK: alleen gsm ===== */
+@media (max-width:699px) {
+
+    #gallery .tile,
+    #home .mosaic .tile {
+        width: calc(50% - 5px);
+        aspect-ratio: 3/2;
+        min-height: 60px;
+    }
 }
 
-#gallery .tile,
-#home .mosaic .tile {
-    max-width: 100% !important;
-    min-width: 0 !important;
+#gallery .tile.hide {
+    display: none !important
 }
+
+
+
 
 /* Portfolio: foto's behouden hun eigen verhouding */
 
@@ -1094,23 +1095,4 @@ form .btn {
 }
 
 /* Alleen op smalle schermen (gsm) */
-@media (max-width:699px) {
-
-    #gallery .tile,
-    #home .mosaic .tile {
-        position: relative !important;
-        overflow: hidden;
-        width: calc(50% - 5px);
-        aspect-ratio: 3/2;
-        min-height: 60px;
-    }
-
-    #gallery .tile img,
-    #home .mosaic .tile img {
-        position: static !important;
-        display: block;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-    }
-}
+@media (max-width:699px) {}
