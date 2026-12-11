@@ -868,11 +868,11 @@ select:focus,
 textarea:focus {
     outline: 0;
     border-color: var(--lime);
-    box-shadow: 0 0 0 4px rgba(214, 255, 59, .15)
+    box-shadow: 0 0 0 4px rgba(255, 0, 0, 0.377)
 }
 
 .invalid {
-    border-color: #ff6b5e !important;
+    border-color: #ff0000 !important;
     animation: shake .4s
 }
 
